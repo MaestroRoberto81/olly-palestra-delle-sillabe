@@ -1,0 +1,20 @@
+OLLY – LA PALESTRA DELLE SILLABE
+Pacchetto PWA iniziale – basato sulla versione 2.7 (N, L, S registrate)
+
+CONTENUTO
+- index.html: la palestra originale, con audio N/L/S incorporati
+- manifest.webmanifest: nome, icona e impostazioni installazione
+- sw.js: cache offline della palestra
+- icons/: icone dell'app
+
+IMPORTANTE
+Per installazione PWA e modalità offline, il pacchetto deve essere pubblicato su un indirizzo HTTPS
+(ad esempio GitHub Pages). Aprire index.html direttamente da una chiavetta USB permette di
+usare la palestra nel browser, ma NON attiva il service worker né l'installazione PWA.
+
+Una volta pubblicato su HTTPS:
+1. Aprire l'indirizzo con Chrome o Edge.
+2. Usare il comando Installa app / Aggiungi alla schermata Home, se disponibile.
+3. Dopo il primo caricamento, la palestra potrà essere riaperta anche offline.
+
+La logica didattica e gli esercizi della versione 2.7 non sono stati riscritti.

@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "Olly – La palestra delle sillabe",
+  "short_name": "Olly",
+  "description": "Imparare a leggere giocando: ascolta, combina, scopri.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e7f8ff",
+  "theme_color": "#e7f8ff",
+  "icons": [
+    {
+      "src": "./icons/olly-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/olly-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
