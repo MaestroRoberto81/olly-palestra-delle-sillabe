@@ -1,4 +1,4 @@
-const CACHE_NAME = 'polly-pwa-v3-2-audio';
+const CACHE_NAME = 'polly-pwa-v3-4-dirette-inverse';
 const APP_FILES = [
   './',
   './index.html',
@@ -14,7 +14,6 @@ self.addEventListener('install', event => {
       .then(() => self.skipWaiting())
   );
 });
-
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
@@ -22,7 +21,6 @@ self.addEventListener('activate', event => {
       .then(() => self.clients.claim())
   );
 });
-
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const requestUrl = new URL(event.request.url);
