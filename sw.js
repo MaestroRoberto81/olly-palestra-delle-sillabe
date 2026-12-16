@@ -1,4 +1,4 @@
-const CACHE_NAME = 'polly-pwa-v3-5-missioni';
+const CACHE_NAME = 'polly-pwa-v3-7-parole-audio-maestro';
 const APP_FILES = [
   './',
   './index.html',
