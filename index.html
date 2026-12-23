@@ -17,11 +17,66 @@ footer{text-align:center;color:#66708a;font-size:.85rem;padding:10px}
 .build-plus{font-size:1.7rem;font-weight:900;color:#71809b}
 .build-choices{grid-template-columns:repeat(2,minmax(0,1fr));max-width:460px;margin:0 auto}
 .build-choice{font-size:1.8rem;min-height:72px;background:#f0edff;color:#4658a3}
+
+.tile-christmas{background:linear-gradient(145deg,#e1f5e8,#a8d9bd);border:2px solid #fff}
+.christmas-screen{max-width:880px;margin:0 auto 24px;padding:14px;background:linear-gradient(145deg,#effaf2,#fff7e8);border:3px solid #fff;border-radius:26px;box-shadow:0 8px 24px #425b3a18}
+.christmas-hero{text-align:center}.christmas-hero img{display:block;width:100%;max-height:300px;object-fit:cover;border-radius:20px;margin:10px auto 14px}
+.christmas-hero h1{color:#28634b;margin:8px 0}.christmas-hero p{margin:4px 0 14px;color:#586b61}
+.xmas-missions{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0}
+.xmas-mission{border:0;border-radius:18px;padding:16px;min-height:105px;text-align:left;font:inherit;font-weight:800;color:#294a3c;background:#fff;box-shadow:0 3px 0 #d9e7dc;cursor:pointer}
+.xmas-mission span{display:block;font-size:1.7rem;margin-bottom:5px}.xmas-mission small{display:block;font-weight:600;color:#64776c;margin-top:4px}
+.xmas-card{background:#fff;border:2px solid #e3eee5;border-radius:22px;padding:18px;margin:14px 0;text-align:center}
+.xmas-prompt{font-size:clamp(2rem,8vw,3.8rem);font-weight:900;letter-spacing:2px;color:#315d4a;margin:14px 0;overflow-wrap:anywhere}
+.xmas-image{font-size:5rem;line-height:1.2;margin:10px}.xmas-instruction{font-size:1.1rem;font-weight:800;color:#3f5d4c}
+.xmas-feedback{min-height:30px;font-weight:800;color:#34724e;margin:10px 0}
+.xmas-progress{height:12px;background:#e6eee7;border-radius:99px;overflow:hidden;margin:12px 0}.xmas-progress div{height:100%;width:0;background:#83c69b;transition:width .2s}
+.xmas-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.xmas-actions button,.xmas-back{border:0;border-radius:14px;padding:12px 17px;font:inherit;font-weight:800;cursor:pointer;background:#e5f1e8;color:#315d4a}
+.xmas-actions .xmas-primary{background:#367653;color:white;box-shadow:0 3px 0 #285b3e}
+.xmas-back{margin:4px 0 12px}.xmas-note{font-size:.92rem;color:#64776c}
+@media(max-width:600px){.christmas-screen{padding:10px}.christmas-hero img{max-height:220px}.xmas-card{padding:12px}}
+
 </style></head><body><section class="home-screen" id="homeScreen">
 <div class="home-top"><div class="home-brand"><div class="home-owl">🦉</div><div><h1>Polly</h1><p>La palestra delle sillabe</p></div></div><button class="home-settings" id="openAdultSettings">⚙️ Impostazioni<br><small>Insegnante / Genitore</small></button></div>
 <p class="home-intro">Ciao! Sono Polly. Scegliamo insieme cosa fare oggi! ⭐</p>
-<div class="home-tiles"><button class="home-tile tile-yellow" id="tileSyllables"><span>🔤</span><strong>Palestra delle sillabe</strong><small>Unisci, leggi e riconosci</small></button><button class="home-tile tile-purple" id="tileWords"><span>🖼️</span><strong>Trova la parola!</strong><small>Osserva le immagini e ascolta</small></button><button class="home-tile tile-green" id="tileMissions"><span>🗺️⭐</span><strong>Le missioni di Polly</strong><small>Piccole sfide, senza fretta</small></button><button class="home-tile tile-blue" id="tileListen"><span>🎧</span><strong>Ascolta e impara</strong><small>Allena orecchie e memoria</small></button><button class="home-tile tile-orange" id="tileBuild"><span>🧩</span><strong>Costruisci la parola!</strong><small>Unisci le sillabe e scopri le parole</small></button></div>
+<div class="home-tiles"><button class="home-tile tile-yellow" id="tileSyllables"><span>🔤</span><strong>Palestra delle sillabe</strong><small>Unisci, leggi e riconosci</small></button><button class="home-tile tile-purple" id="tileWords"><span>🖼️</span><strong>Trova la parola!</strong><small>Osserva le immagini e ascolta</small></button><button class="home-tile tile-green" id="tileMissions"><span>🗺️⭐</span><strong>Le missioni di Polly</strong><small>Piccole sfide, senza fretta</small></button><button class="home-tile tile-blue" id="tileListen"><span>🎧</span><strong>Ascolta e impara</strong><small>Allena orecchie e memoria</small></button><button class="home-tile tile-orange" id="tileBuild"><span>🧩</span><strong>Costruisci la parola!</strong><small>Unisci le sillabe e scopri le parole</small></button><button class="home-tile tile-christmas" id="tileChristmas"><span>🎄</span><strong>Le missioni di Natale</strong><small>Scrivi con Polly sul quaderno</small></button></div>
 <div class="home-tags"><span>🌱 Impariamo un pezzetto alla volta</span></div></section>
+<section class="christmas-screen hidden" id="christmasScreen">
+  <button class="xmas-back" id="xmasHome">🏠 Torna alla Home</button>
+  <div class="christmas-hero">
+    <img src="./polly-natale.png" alt="Polly, il gufetto, con cappello natalizio, matita e quaderno">
+    <h1>🎄 Le missioni di Natale 🎄</h1>
+    <p>Giochiamo con le lettere, uniamo le sillabe e scriviamo tante parole sul quaderno!</p>
+  </div>
+  <div id="xmasMenu">
+    <div class="xmas-missions">
+      <button class="xmas-mission" data-xmas="syllables"><span>🚂</span>Missione 1 – Il treno delle sillabe<small>Unisci le sillabe e scrivi la parola</small></button>
+      <button class="xmas-mission" data-xmas="pictures"><span>🖼️</span>Missione 2 – La parola misteriosa<small>Guarda l’indizio e scrivi la parola</small></button>
+      <button class="xmas-mission" data-xmas="dictation"><span>👂</span>Missione 3 – Ascolta e scrivi<small>Ascolta Polly e scrivi sul quaderno</small></button>
+      <button class="xmas-mission" data-xmas="detective"><span>🕵️</span>Missione 4 – Detective delle sillabe<small>Riordina le sillabe e scrivi la parola</small></button>
+      <button class="xmas-mission" data-xmas="reading"><span>📖</span>Missione 5 – Le storie di Polly<small>Leggi insieme a un adulto</small></button>
+    </div>
+    <p class="xmas-note" style="text-align:center">Puoi ripetere le missioni tutte le volte che vuoi. Non serve scrivere sullo schermo: prepara il quaderno e una matita!</p>
+  </div>
+  <div id="xmasGame" class="hidden">
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="pill" id="xmasMissionName">Missione</span><span class="pill" id="xmasCounter">1 / 5</span><span class="pill" id="xmasStars">⭐ 0</span></div>
+    <div class="xmas-progress"><div id="xmasBar"></div></div>
+    <div class="xmas-card">
+      <div class="xmas-instruction" id="xmasInstruction">Preparati!</div>
+      <div class="xmas-image hidden" id="xmasImage"></div>
+      <div class="xmas-prompt" id="xmasPrompt"></div>
+      <div class="xmas-feedback" id="xmasFeedback" aria-live="polite"></div>
+      <button class="xmas-actions xmas-primary hidden" id="xmasListen" style="margin:8px auto">🔊 Ascolta Polly</button>
+      <button class="xmas-actions hidden" id="xmasReveal" style="margin:8px auto">👀 Mostra la soluzione</button>
+    </div>
+    <p class="xmas-note" style="text-align:center">✏️ Nelle missioni di scrittura usa il quaderno. Nella lettura, leggi insieme a un adulto.</p>
+    <div class="xmas-actions"><button id="xmasDone" class="xmas-primary">Ho scritto! ⭐</button><button id="xmasExit">Altre missioni</button></div>
+  </div>
+  <div id="xmasFinish" class="xmas-card hidden">
+    <div style="font-size:3.5rem">🎄🦉⭐</div><h2>Missione completata!</h2><p id="xmasFinishText">Polly è orgogliosa di te!</p>
+    <div class="xmas-actions"><button class="xmas-primary" id="xmasAgain">Rigioca la missione</button><button id="xmasMore">Scegli un’altra missione</button></div>
+  </div>
+</section>
 <div class="app home-hidden" id="activityApp">
 <header><div class="owl">🦉</div><h1>La palestra delle sillabe</h1><p class="subtitle">Ciao! Sono Polly. Giochiamo con le sillabe! ⭐</p></header>
 <section class="panel" id="setup"><div style="text-align:right"><button class="secondary" id="homeReturn">🏠 Home</button></div>
@@ -305,4 +360,75 @@ $('openAdultSettings').onclick=showActivitySetup;$('homeReturn').onclick=returnH
 $('tileSyllables').onclick=launchSyllables;$('tileWords').onclick=launchWords;$('tileMissions').onclick=launchMissions;$('tileListen').onclick=launchListen;$('tileBuild').onclick=launchBuild;$('buildQuit').onclick=returnHome;$('buildNext').onclick=nextBuildQuestion;$('buildRestart').onclick=launchBuild;$('buildReplay').onclick=()=>{if(buildQuestions[buildIndex])playWordAudio(buildQuestions[buildIndex].word)};
 $('sayReplay').onclick=()=>playSyllable(lastSyllable);
 $('sayConfirm').onclick=()=>{if(currentMode!=='say'||!$('next').classList.contains('hidden'))return;score++;$('score').textContent='⭐ '+score;$('feedback').textContent='Bravissimo! Hai ripetuto '+lastSyllable+'! ⭐';$('sayConfirm').disabled=true;$('next').classList.remove('hidden')};
+
+
+// POLLY – MISSIONI DI NATALE (v2: solo parole registrate da Roberto)
+(()=>{
+
+ const $x=id=>document.getElementById(id);
+ // 15 parole con registrazione originale di Roberto; solo vocali + N, L, S, T, R, P.
+ const words=[
+  {w:'NASO',p:['NA','SO'],e:'NASO',pic:'👃'},
+  {w:'LUNA',p:['LU','NA'],e:'LUNA',pic:'🌙'},
+  {w:'LUPO',p:['LU','PO'],e:'LUPO',pic:'🐺'},
+  {w:'SOLE',p:['SO','LE'],e:'SOLE',pic:'☀️'},
+  {w:'LANA',p:['LA','NA'],e:'LANA',pic:'🧶'},
+  {w:'RANA',p:['RA','NA'],e:'🐸',pic:'🐸'},
+  {w:'RETE',p:['RE','TE'],e:'🕸️',pic:'🕸️'},
+  {w:'RISO',p:['RI','SO'],e:'🍚',pic:'🍚'},
+  {w:'ROSA',p:['RO','SA'],e:'🌹',pic:'🌹'},
+  {w:'TORO',p:['TO','RO'],e:'🐂',pic:'🐂'},
+  {w:'TOPO',p:['TO','PO'],e:'🐭',pic:'🐭'},
+  {w:'TUTA',p:['TU','TA'],e:'TUTA',pic:'🧥'},
+  {w:'PANE',p:['PA','NE'],e:'🍞',pic:'🍞'},
+  {w:'PERA',p:['PE','RA'],e:'🍐',pic:'🍐'},
+  {w:'PIRATA',p:['PI','RA','TA'],e:'🏴‍☠️',pic:'🏴‍☠️'}
+ ];
+ const letters=['A','E','I','O','U','N','L','S','T','R','P'];
+ const labels={syllables:'🚂 Il treno delle sillabe',pictures:'🖼️ La parola misteriosa',dictation:'👂 Ascolta e scrivi',detective:'🕵️ Detective delle sillabe',reading:'📖 Le storie di Polly'};
+ let mode='',items=[],index=0,stars=0,lastMode='';
+ const readingItems=[
+  'LA LUNA.','IL SOLE.','LA RANA.','IL TOPO.','IL LUPO.',
+  'LA ROSA.','LA PERA.','IL PANE.','IL TORO.','LA TUTA.',
+  'LA RANA SALTA.','IL TOPO SALE.','IL LUPO SALTA.',
+  'IL PIRATA.','IL PIRATA SALUTA.'
+ ];
+ const shuffleX=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+ function shuffledSyllables(parts){
+  let out=shuffleX(parts);
+  // Evita che le sillabe risultino casualmente nella sequenza corretta.
+  if(out.join('|')===parts.join('|')){
+   out=parts.length===2?[...parts].reverse():[...parts.slice(1),parts[0]];
+  }
+  return out;
+ }
+ function sayX(word){
+  if(typeof wordAudio!=='undefined'&&wordAudio[word]){playWordAudio(word);return;}
+  $x('xmasFeedback').textContent='Registrazione originale non disponibile per questa parola.';
+ }
+ function openXmas(){returnHome();$x('homeScreen').classList.add('home-hidden');$x('christmasScreen').classList.remove('hidden');$x('xmasMenu').classList.remove('hidden');$x('xmasGame').classList.add('hidden');$x('xmasFinish').classList.add('hidden')}
+ function menuX(){stopWordAudio();stopAudio();$x('xmasMenu').classList.remove('hidden');$x('xmasGame').classList.add('hidden');$x('xmasFinish').classList.add('hidden')}
+ function startX(m){mode=m;lastMode=m;index=0;stars=0;
+  items=m==='reading'?[...readingItems]:shuffleX(words); // 15 prove diverse per ogni missione
+  $x('xmasMenu').classList.add('hidden');$x('xmasFinish').classList.add('hidden');$x('xmasGame').classList.remove('hidden');
+  $x('xmasMissionName').textContent=m==='reading'?'📖 Le storie di Polly':labels[m];$x('xmasDone').textContent=m==='reading'?'Abbiamo letto! ⭐':'Ho scritto! ⭐';$x('xmasDone').disabled=false;showX();
+ }
+ function showX(){const item=items[index];$x('xmasCounter').textContent=(index+1)+' / 15';$x('xmasStars').textContent='⭐ '+stars;$x('xmasBar').style.width=(index/15*100)+'%';$x('xmasFeedback').textContent='';$x('xmasPrompt').textContent='';$x('xmasImage').innerHTML='';$x('xmasImage').classList.add('hidden');$x('xmasListen').classList.add('hidden');$x('xmasReveal').classList.add('hidden');$x('xmasDone').disabled=false;$x('xmasDone').textContent=mode==='reading'?'Abbiamo letto! ⭐':'Ho scritto! ⭐';
+  if(mode==='reading'){$x('xmasInstruction').textContent='Leggi insieme a un adulto. Prima prova tu; se serve, leggete la frase insieme!';$x('xmasPrompt').textContent=items[index];$x('xmasReveal').classList.add('hidden');}
+  if(mode==='syllables'){$x('xmasInstruction').textContent='Unisci le sillabe. Quale parola formano? Scrivila sul quaderno!';$x('xmasPrompt').textContent=item.p.join('  +  ');$x('xmasReveal').classList.remove('hidden');}
+  if(mode==='pictures'){$x('xmasInstruction').textContent='Che cosa rappresenta questo indizio? Scrivi la parola sul quaderno!';let im;
+   if(['NASO','LUNA','LUPO','SOLE','LANA','TUTA'].includes(item.e)&&wordCards[item.e]){
+    im=document.createElement('img');im.src=wordCards[item.e];im.alt='Immagine di '+item.w.toLowerCase();im.style.maxWidth='100%';im.style.maxHeight='210px';im.style.objectFit='contain';$x('xmasImage').appendChild(im);
+   }else{$x('xmasImage').textContent=item.pic;}
+   $x('xmasImage').classList.remove('hidden');$x('xmasReveal').classList.remove('hidden');}
+  if(mode==='dictation'){$x('xmasInstruction').textContent='Ascolta la registrazione e scrivi la parola senza guardare!';$x('xmasPrompt').textContent='👂';$x('xmasListen').classList.remove('hidden');}
+  if(mode==='detective'){$x('xmasInstruction').textContent='Le sillabe sono davvero in disordine! Riordinale e scrivi la parola.';$x('xmasPrompt').textContent=shuffledSyllables(item.p).join('  ·  ');$x('xmasReveal').classList.remove('hidden');}
+ }
+ function revealX(){const item=items[index];$x('xmasFeedback').textContent='La soluzione è: '+item.w+'. Confrontala con quello che hai scritto!';}
+ function doneX(){stopWordAudio();stars++;index++;if(index>=15){$x('xmasGame').classList.add('hidden');$x('xmasFinish').classList.remove('hidden');$x('xmasBar').style.width='100%';$x('xmasFinishText').textContent='Hai completato tutte e 15 le prove e raccolto '+stars+' stelline. Continua ad allenarti con calma: ogni parola è una conquista!';}else showX()}
+ document.querySelectorAll('[data-xmas]').forEach(b=>b.addEventListener('click',()=>startX(b.dataset.xmas)));
+ $x('tileChristmas').addEventListener('click',openXmas);$x('xmasHome').addEventListener('click',()=>{$x('christmasScreen').classList.add('hidden');$x('homeScreen').classList.remove('home-hidden')});
+ $x('xmasExit').addEventListener('click',menuX);$x('xmasMore').addEventListener('click',menuX);$x('xmasDone').addEventListener('click',doneX);$x('xmasReveal').addEventListener('click',revealX);$x('xmasListen').addEventListener('click',()=>sayX(items[index].w));$x('xmasAgain').addEventListener('click',()=>startX(lastMode));
+
+})();
 </script></body></html>
